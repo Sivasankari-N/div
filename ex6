@@ -1,0 +1,16 @@
+import numpy as np
+from Orange.data import Table, Domain, ContinuousVariable
+
+# Convert Orange Table to numpy array
+data = np.array([list(row) for row in in_data])
+
+# Compute Haar features (mean, std, range, energy)
+haar = [[r.mean(), r.std(), r.max() - r.min(), np.sqrt((r ** 2).sum())] for r in data]
+
+# Define output domain with 4 continuous features
+domain = Domain([ContinuousVariable(f"Haar_{i+1}") for i in range(4)])
+
+# Create output Orange Table
+out_data = Table(domain, np.array(haar))
+
+print("Haar Transform completed successfully")
